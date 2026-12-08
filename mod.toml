@@ -1,0 +1,27 @@
+name = "Vana'diel Skin"
+version = "0.1.0"
+description = "Dresses the modern interface in the game's own art: its window frames and gauges, read from your game files, with the retail menus' colours and tight rows. All the modern interface's features stay."
+authors = ["delphyne"]
+# ui.native: the look is set through ui.skin. The art is read by the client from your own game files; nothing is
+#   sent anywhere.
+permissions = ["ui.native"]
+
+[settings.window]
+type = "enum"
+options = ["Yours", "1", "2", "3", "4", "5", "6", "7", "8"]
+default = "Yours"
+label = "Window Style"
+help = "Which of the game's eight window styles frames the panels. Yours is the one chosen in the game's own Config."
+
+[settings.ground]
+type = "enum"
+options = ["Deep Blue", "The Style's Own"]
+default = "Deep Blue"
+label = "Window Ground"
+help = "What fills the windows. Deep Blue is a dark blue that text reads well on. The Style's Own is the style's background as the game colours it, which is more see-through."
+
+[settings.gauges]
+type = "bool"
+default = true
+label = "The Game's Gauges"
+help = "Draw the HP, MP, TP and other bars with the game's own bar art. Off, the bars stay the modern interface's."
