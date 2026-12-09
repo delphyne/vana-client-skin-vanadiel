@@ -2,7 +2,7 @@
 -- given and refuses the game's art until the test says the game is in.
 local T = require("test.t")
 
-local DEFAULTS = { window = "Yours", ground = "Deep Blue", gauges = true }
+local DEFAULTS = { window = "Yours", ground = "The Style's Own", gauges = true }
 
 local function client(opts)
   opts = opts or {}
@@ -41,7 +41,8 @@ local function client(opts)
     end },
     events = { on = function(name, fn) handlers[name] = fn end },
     log = { warn = function(text) c.warnings[#c.warnings + 1] = text end,
-      debug = function(text) c.debug[#c.debug + 1] = text end },
+      debug = function(text) c.debug[#c.debug + 1] = text end,
+      info = function(text) c.debug[#c.debug + 1] = text end },
   }, { __index = _G })
   assert(loadfile("init.lua", "t", env))()
   c.fire = function(name, ...) if handlers[name] then handlers[name](...) end end
@@ -51,7 +52,7 @@ end
 return {
   ["in the game the frames and gauges are the game's"] = function()
     local c = client()
-    T.equal(c.frames.window_normal, { game = true, top = { 14, 14, 52, 224 }, bottom = { 30, 24, 92, 224 } })
+    T.equal(c.frames.window_normal, { game = true, ground = true })
     T.equal(c.sprites["gauges/tp_full"].index, 97)
     T.equal(c.styles, { rows = "hairline" })
     T.equal(c.metrics.text, 15)
@@ -70,7 +71,10 @@ return {
 
   ["the settings pick the style, the ground and whether the gauges change"] = function()
     local c = client({ settings = { window = "4", ground = "The Style's Own", gauges = false } })
-    T.equal(c.frames.window_normal, { game = 4 })
+    T.equal(c.frames.window_normal, { game = 4, ground = true })
+    local blue = client({ settings = { window = "4", ground = "Deep Blue", gauges = false } })
+    T.equal(blue.frames.window_normal.ground, false)
+    T.equal(blue.frames.window_normal.top, { 14, 14, 52, 224 })
     T.equal(next(c.sprites), nil)
   end,
 

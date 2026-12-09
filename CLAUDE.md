@@ -19,6 +19,7 @@
   ours and say so.
 - The calls this mod needs are not upstream yet (README, "What it needs"); the workspace handoff
   `../vana-client-workspace/handoffs/2026-11-27-modern-ui-skin.md` tracks the branches.
-- Nothing here has been seen in a running client yet. Say so until the user has.
+- Seen in game by the user on macOS (2026-12-09: the frames, the grounds, the folding edge panels). Not seen on
+  Linux or at other display scales; say so until the user has.
 - The sibling skins (`../vana-client-skin-mobile`, `../vana-client-skin-compact`) share this layout: keep the
   Makefile, `tools/check.py`, `tools/check-globals.sh` and `test/run.lua` in step.

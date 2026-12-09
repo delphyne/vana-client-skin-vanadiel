@@ -33,11 +33,11 @@ function look.style(setting)
   return true
 end
 
--- The Window Ground setting as a frame's top and bottom colours: a dark blue gradient, or none (the style's own
--- background, which the client takes when a frame gives no colours).
+-- The Window Ground setting as a frame's top and bottom colours: none (the style's own background, which the client
+-- draws when a frame gives no colours), or a dark blue gradient.
 function look.ground(setting)
-  if setting == "The Style's Own" then return nil, nil end
-  return { 14, 14, 52, 224 }, { 30, 24, 92, 224 }
+  if setting == "Deep Blue" then return { 14, 14, 52, 224 }, { 30, 24, 92, 224 } end
+  return nil, nil
 end
 
 -- The game's bar art (client/gauge.rs in vana-client names the pieces): one trough and one fill for every bar, in

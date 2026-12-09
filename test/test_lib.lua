@@ -17,7 +17,7 @@ return {
     T.equal({ #top, #bottom }, { 4, 4 })
     assert(top[3] < bottom[3], "darker at the top")
     T.equal({ look.ground("The Style's Own") }, {})
-    T.equal({ look.ground(nil) }, { top, bottom })
+    T.equal({ look.ground(nil) }, {})
   end,
 
   ["every bar has a trough and a tinted fill from the game's windowps"] = function()

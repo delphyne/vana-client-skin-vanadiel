@@ -15,10 +15,10 @@ help = "Which of the game's eight window styles frames the panels. Yours is the 
 
 [settings.ground]
 type = "enum"
-options = ["Deep Blue", "The Style's Own"]
-default = "Deep Blue"
+options = ["The Style's Own", "Deep Blue"]
+default = "The Style's Own"
 label = "Window Ground"
-help = "What fills the windows. Deep Blue is a dark blue that text reads well on. The Style's Own is the style's background as the game colours it, which is more see-through."
+help = "What fills the windows. The Style's Own is the window style's background texture, as the game draws it. Deep Blue is a plain dark blue that text reads well on, under any style's border."
 
 [settings.gauges]
 type = "bool"

@@ -19,7 +19,11 @@ end
 local function art()
   local top, bottom = look.ground(settings.get("ground"))
   local style = look.style(settings.get("window"))
-  for _, frame in ipairs(look.frames) do ui.skin.frame(frame, { game = style, top = top, bottom = bottom }) end
+  -- With no colours given the windows are filled with the style's own background, its texture repeated as the game
+  -- lays it (`ground`; a client without it fills them with the background's colours).
+  for _, frame in ipairs(look.frames) do
+    ui.skin.frame(frame, { game = style, top = top, bottom = bottom, ground = top == nil })
+  end
   if settings.get("gauges") then
     for name, sprite in pairs(look.gauges()) do ui.skin.sprite(name, sprite) end
   end
@@ -28,7 +32,7 @@ end
 local function apply()
   plain()
   local ok, err = pcall(art)
-  if not ok then log.debug("Vana'diel Skin: the game's art is not there yet (" .. tostring(err) .. ")") end
+  if not ok then log.info("Vana'diel Skin: the game's art is not there yet (" .. tostring(err) .. ")") end
 end
 
 if ui.skin and ui.skin.style and ui.skin.metric then
