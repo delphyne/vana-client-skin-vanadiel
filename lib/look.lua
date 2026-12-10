@@ -1,7 +1,7 @@
 -- The skin's look as plain data: no client API here, so the tests read it under plain Lua.
 --
 -- The art itself is the game's and is not in this mod: the client reads it from the player's game files
--- (ui.skin's `game` sources). What is here is which pieces go where, and the colours and sizes around them.
+-- (ui.skin's `game` sources). What is here is which pieces go where, the colours around them, and the typefaces.
 local look = {}
 
 -- Palette colours by the client's names: the retail menus' white text on dark blue, pale gold for titles, and the
@@ -20,8 +20,10 @@ look.colours = {
   row_hover = { 255, 255, 255, 20 },
 }
 
--- Tighter than the client's standard sizes, toward the retail menus' rows.
-look.metrics = { text = 15, title = 16, small = 13.5, pad = 0.7, rows = 0.85 }
+-- The typefaces by the client's font slots (body, strong, label, name, mono): a font file in this mod's folder
+-- for each slot it fills. None yet: the slots are this skin's to fill, and until a face is chosen the client's own
+-- stay. Sizes of text, rows and padding are not a look's (a layout skin's: Mobile, Compact).
+look.fonts = {}
 
 -- The frames that take the game's window style.
 look.frames = { "window_normal", "window_focused", "window_inactive", "window_alert", "window_tooltip" }

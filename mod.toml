@@ -1,6 +1,6 @@
 name = "Vana'diel Skin"
 version = "0.1.0"
-description = "Dresses the modern interface in the game's own art: its window frames and gauges, read from your game files, with the retail menus' colours and tight rows. All the modern interface's features stay."
+description = "Dresses the modern interface in the game's own art: its window frames and gauges, read from your game files, with the retail menus' colours. A look only: it changes no sizes and no layout, and all the modern interface's features stay."
 authors = ["delphyne"]
 # ui.native: the look is set through ui.skin. The art is read by the client from your own game files; nothing is
 #   sent anywhere.

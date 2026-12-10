@@ -55,7 +55,7 @@ return {
     T.equal(c.frames.window_normal, { game = true, ground = true })
     T.equal(c.sprites["gauges/tp_full"].index, 97)
     T.equal(c.styles, { rows = "hairline" })
-    T.equal(c.metrics.text, 15)
+    T.equal(next(c.metrics), nil)
     T.equal(#c.debug, 0)
   end,
 

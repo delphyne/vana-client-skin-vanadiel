@@ -3,14 +3,14 @@
 -- own look back.
 local look = require("lib.look")
 
--- What does not need the game's files: colours, sizes, styles.
+-- What does not need the game's files: colours, styles, typefaces. No sizes: this skin is a look, and the sizes
+-- of text and rows are a layout skin's or the client's own.
 local function plain()
   ui.skin.reset()
   ui.skin.style("rows", "hairline")
   for name, colour in pairs(look.colours) do ui.skin.colour(name, colour) end
-  local known = ui.skin.list().metrics
-  for name, value in pairs(look.metrics) do
-    if known[name] then ui.skin.metric(name, value) end
+  if ui.skin.font then
+    for slot, path in pairs(look.fonts) do ui.skin.font(slot, path) end
   end
 end
 
@@ -35,7 +35,7 @@ local function apply()
   if not ok then log.info("Vana'diel Skin: the game's art is not there yet (" .. tostring(err) .. ")") end
 end
 
-if ui.skin and ui.skin.style and ui.skin.metric then
+if ui.skin and ui.skin.style and ui.skin.frame then
   apply()
   events.on("login", apply)
   events.on("settings_changed", apply)

@@ -39,8 +39,9 @@ return {
     T.equal(g["gauges/hp_full"].tint, { 1, 1, 1 })
   end,
 
-  ["the sizes are inside the client's ranges"] = function()
-    local range = { text = { 8, 40 }, title = { 8, 48 }, small = { 6, 36 }, pad = { 0, 3 }, rows = { 0.6, 2 } }
-    for name, v in pairs(look.metrics) do assert(v >= range[name][1] and v <= range[name][2], name) end
+  ["no sizes: a look sets no metrics, and a font is one of the client's five slots"] = function()
+    T.equal(look.metrics, nil)
+    local slots = { body = true, strong = true, label = true, name = true, mono = true }
+    for slot, path in pairs(look.fonts) do assert(slots[slot] and type(path) == "string", slot) end
   end,
 }

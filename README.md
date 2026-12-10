@@ -2,7 +2,7 @@
 
 Dresses [vana-client](https://github.com/lenonk/vana-client)'s modern interface in the game's own art: the
 panels take one of the game's eight window styles for their frame, the bars take the game's gauge art, and the
-colours and sizes move toward the retail menus (white text on deep blue, pale gold titles, tighter rows). Every
+colours move toward the retail menus (white text on deep blue, pale gold titles). It is a look only: it sets no sizes of text or rows and no layout (the Mobile and Compact skins do, and go with it). Every
 feature of the modern interface stays: the docking, the modes, the chat tabs, the timers.
 
 None of the game's art is in this mod. The client reads it from your own game files when the mod asks for it, so
@@ -24,7 +24,7 @@ log.
 Settings > Mods, switch on Vana'diel Skin and allow its one permission (`ui.native`, which is what lets a mod
 change the interface's look). `make uninstall` removes the link.
 
-The colours and sizes apply as soon as the mod loads. The frames and gauges appear once a character is in the game,
+The colours apply as soon as the mod loads. The frames and gauges appear once a character is in the game,
 which is when the client has the game's art loaded.
 
 ## Settings
@@ -51,7 +51,8 @@ A change takes effect at once.
 - **The gauges** are the game's one trough and one fill. The game colours the one fill by the tint it draws it
   with. The tints here (`lib/look.lua`) were chosen by eye to give a red, a yellow and a blue under the modern
   interface's blending; they are not the game's tint values.
-- **The colours and sizes** were chosen by eye to sit with the art. They were not measured from the game.
+- **The colours** were chosen by eye to sit with the art. They were not measured from the game.
+- **The typefaces** are this skin's to set (`look.fonts` in `lib/look.lua`, the client's five font slots), but none is chosen yet, so the client's own faces stay.
 
 ## Not done, and not seen
 
