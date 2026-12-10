@@ -1,5 +1,9 @@
 # Vana'diel Skin for vana-client
 
+> **Needs the fork: this mod does not work with upstream vana-client.** It uses skin calls that [lenonk/vana-client](https://github.com/lenonk/vana-client)
+> does not have yet. They are in the fork [delphyne/vana-client](https://github.com/delphyne/vana-client), on its `integration` branch. On an upstream client the mod
+> loads, writes one warning to the client's log and changes nothing. See "What it needs".
+
 Dresses [vana-client](https://github.com/lenonk/vana-client)'s modern interface in the game's own art: the
 panels take one of the game's eight window styles for their frame, the bars take the game's gauge art, and the
 colours move toward the retail menus (white text on deep blue, pale gold titles). It is a look only: it sets no sizes of text or rows and no layout (the Mobile and Compact skins do, and go with it). Every
